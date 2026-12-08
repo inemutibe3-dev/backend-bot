@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: solana-delegate-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: SOLANA_RPC
+        sync: false
+      - key: USDC_MINT
+        sync: false
+      - key: BACKEND_PRIVATE_KEY
+        sync: false
+      - key: MERCHANT_SOL_ADDRESS
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
