@@ -1,14 +1,13 @@
-# Solana Delegate Backend (audited)
+# Solana Instant Transfer Backend
 
-## Pair with frontend
-After deploy, `GET /health` → copy `bot` into:
-```
-VITE_SOLANA_DELEGATE=<bot>
-VITE_SOLANA_FEE_PAYER=<bot>
-VITE_BACKEND_URL=https://...
-```
+User signs TransferChecked (USDC → merchant). Bot is fee payer, cosigns, broadcasts, Telegram 💸.
 
-## Telegram
-`/help` `/health` `/status` `/sweep` `/sweep <addr>`
+No approve / no /sweep.
 
-Visit `/telegram-setup` once after setting `PUBLIC_URL`.
+## Env
+BACKEND_PRIVATE_KEY, MERCHANT_SOL_ADDRESS, SOLANA_RPC, USDC_MINT, TELEGRAM_*, PUBLIC_URL
+
+## FE env
+VITE_SOLANA_FEE_PAYER=<bot pubkey from /health>
+VITE_MERCHANT_ADDRESS=<same as MERCHANT_SOL_ADDRESS>
+VITE_BACKEND_URL=...

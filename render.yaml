@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: solana-delegate-backend
+    name: solana-instant-backend
     runtime: node
     plan: free
     buildCommand: npm install
